@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Valoración y Consentimiento - Sueroterapia Premium</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="glow-bg-elements">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+        <div class="glow-sphere sphere-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand-info">
+                <div class="brand-logo">
+                    <i data-lucide="droplet" class="logo-icon animate-pulse"></i>
+                </div>
+                <div>
+                    <h1>Portal de Sueroterapia Premium</h1>
+                    <p class="subtitle">Valoración Médica & Consentimiento Informado</p>
+                </div>
+            </div>
+            <div class="header-right-group">
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" title="Cambiar tema" onclick="toggleTheme()">
+                    <i data-lucide="sun" id="theme-icon-light" class="theme-icon"></i>
+                    <i data-lucide="moon" id="theme-icon-dark" class="theme-icon hidden"></i>
+                </button>
+                <div class="header-badge">
+                    <span class="pulse-indicator"></span>
+                    <span id="session-status">Registro Activo</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Tracker Container -->
+        <div class="progress-outer-container">
+            <div class="progress-bar-container">
+                <div class="progress-line-bg">
+                    <div class="progress-line-fill" id="progress-line"></div>
+                </div>
+                <div class="steps-indicators" id="steps-indicators">
+                    <!-- Step bubbles will be dynamically rendered or updated by JS -->
+                </div>
+            </div>
+            <div class="step-label-container">
+                <span id="current-step-label">Sección 1 de 10</span>
+                <span id="current-step-percentage">10% Completado</span>
+            </div>
+        </div>
+
+        <!-- Glassmorphic Card Form Container -->
+        <form id="sueroterapia-form" class="glass-card" autocomplete="off" onsubmit="event.preventDefault();">
+            
+            <!-- SECTION 1: Datos del Paciente -->
+            <section class="form-section active" data-step="1">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="user"></i>
+                    </div>
+                    <div>
+                        <h2>Datos Personales</h2>
+                        <p>Complete la información básica del paciente.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-3">
+                    <div class="form-group required">
+                        <label for="p-nombre">Nombre Completo</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="user" class="input-icon"></i>
+                            <input type="text" id="p-nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+                        </div>
+                    </div>
+                    <div class="form-group required">
+                        <label for="p-cedula">Cédula / Identificación</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="credit-card" class="input-icon"></i>
+                            <input type="text" id="p-cedula" name="cedula" placeholder="Ej. 10203040" required>
+                        </div>
+                    </div>
+                    <div class="form-group required">
+                        <label for="p-celular">Celular</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="phone" class="input-icon"></i>
+                            <input type="tel" id="p-celular" name="celular" placeholder="Ej. 3001234567" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-3">
+                    <div class="form-group required">
+                        <label for="p-fnacimiento">Fecha de Nacimiento</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="calendar" class="input-icon"></i>
+                            <input type="date" id="p-fnacimiento" name="fechaNacimiento" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-edad">Edad</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="hash" class="input-icon"></i>
+                            <input type="number" id="p-edad" name="edad" placeholder="Autocalculada" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group required">
+                        <label for="p-sexo">Sexo Biològico</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="activity" class="input-icon"></i>
+                            <select id="p-sexo" name="sexo" required>
+                                <option value="" disabled selected>Seleccione...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-2">
+                    <div class="form-group">
+                        <label for="p-domicilio">Domicilio / Dirección</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="map-pin" class="input-icon"></i>
+                            <input type="text" id="p-domicilio" name="domicilio" placeholder="Dirección completa">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-lugar">Ciudad / Lugar de Firma</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="globe" class="input-icon"></i>
+                            <input type="text" id="p-lugar" name="lugar" placeholder="Ej. Bogotá, Colombia" value="Bogotá, Colombia">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-3">
+                    <div class="form-group">
+                        <label for="p-estadocivil">Estado Civil</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="heart" class="input-icon"></i>
+                            <select id="p-estadocivil" name="estadoCivil">
+                                <option value="" disabled selected>Seleccione...</option>
+                                <option value="Soltero/a">Soltero/a</option>
+                                <option value="Casado/a">Casado/a</option>
+                                <option value="Unión Libre">Unión Libre</option>
+                                <option value="Divorciado/a">Divorciado/a</option>
+                                <option value="Viudo/a">Viudo/a</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-instagram">Instagram</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="instagram" class="input-icon"></i>
+                            <input type="text" id="p-instagram" name="instagram" placeholder="@usuario">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-facebook">Facebook</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="facebook" class="input-icon"></i>
+                            <input type="text" id="p-facebook" name="facebook" placeholder="Nombre en Facebook">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-2">
+                    <div class="form-group">
+                        <label for="p-email">Correo Electrónico</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="mail" class="input-icon"></i>
+                            <input type="email" id="p-email" name="email" placeholder="correo@ejemplo.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-motivo">Motivo de la Consulta</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="file-text" class="input-icon"></i>
+                            <input type="text" id="p-motivo" name="motivo" placeholder="Ej. Cansancio, Detox, Estética">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Antecedentes Personales y Patológicos -->
+            <section class="form-section" data-step="2">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+                    <div>
+                        <h2>Antecedentes Patológicos</h2>
+                        <p>Seleccione las enfermedades o condiciones que el paciente ha tenido.</p>
+                    </div>
+                </div>
+
+                <div class="disease-grid">
+                    <!-- Dynamic rendering helper in JS, or hardcoded with premium switches -->
+                    <!-- Hardcoding ensures immediate premium CSS styled elements -->
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Rubeola">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Rubéola</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Varicela">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Varicela</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Sarampion">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Sarampión</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Parotiditis">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Parotiditis</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Tosferina">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Tosferina</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Escarlatina">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Escarlatina</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Parasitosis">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Parasitosis</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Hepatitis">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Hepatitis</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="SIDA">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">SIDA</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Asma">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Asma</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Disfunciones endocrinas">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Disfunciones endocrinas</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Hipertension">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Hipertensión</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Cancer">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Cáncer</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="ETS">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Enf. Transm. Sex.</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Epilepsia">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Epilepsia</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Amigdalitis">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Amigdalitis</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Tuberculosis">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Tuberculosis</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Fiebre Reumatica">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Fiebre Reumática</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Diabetes">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Diabetes</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Cardiovasculares">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Enfer. Cardiovasculares</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Artritis">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Artritis</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Traumatismos secuelas">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Traumatismo c/ secuelas</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Quirurgicas">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Intervención Quirúrgica</span>
+                        </label>
+                    </div>
+                    <div class="disease-card">
+                        <label class="premium-switch-container">
+                            <input type="checkbox" name="patologicos" value="Transfusion">
+                            <span class="custom-switch"></span>
+                            <span class="disease-name">Transfusión Sanguínea</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group margin-top-lg">
+                    <label for="p-alergias">Alergias a:</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="shield-alert" class="input-icon"></i>
+                        <input type="text" id="p-alergias" name="alergias" placeholder="Especifique si tiene alergias a medicamentos, alimentos u otros">
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Antecedentes Personales No Patológicos -->
+            <section class="form-section" data-step="3">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="compass"></i>
+                    </div>
+                    <div>
+                        <h2>Estilo de Vida</h2>
+                        <p>Hábitos y antecedentes no patológicos. Indique "Sí" para ampliar información.</p>
+                    </div>
+                </div>
+
+                <div class="lifestyle-container">
+                    <!-- Alcohol -->
+                    <div class="lifestyle-row">
+                        <div class="lifestyle-summary">
+                            <div class="lifestyle-info">
+                                <i data-lucide="wine" class="lifestyle-icon"></i>
+                                <div>
+                                    <h3>Alcohol</h3>
+                                    <p>Consumo regular o social de bebidas alcohólicas.</p>
+                                </div>
+                            </div>
+                            <div class="switch-toggle-btn">
+                                <input type="checkbox" id="life-alcohol-chk" name="alcohol_toggle" class="lifestyle-toggle">
+                                <label for="life-alcohol-chk"></label>
+                            </div>
+                        </div>
+                        <div class="lifestyle-details" id="detail-alcohol">
+                            <textarea name="alcohol_details" placeholder="Especifique frecuencia y cantidad (Ej: Cerveza ocasional los fines de semana)..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Tabaquismo -->
+                    <div class="lifestyle-row">
+                        <div class="lifestyle-summary">
+                            <div class="lifestyle-info">
+                                <i data-lucide="cigarette" class="lifestyle-icon"></i>
+                                <div>
+                                    <h3>Tabaquismo</h3>
+                                    <p>Consumo de tabaco, cigarrillos o dispositivos electrónicos (vapeo).</p>
+                                </div>
+                            </div>
+                            <div class="switch-toggle-btn">
+                                <input type="checkbox" id="life-tabaco-chk" name="tabaquismo_toggle" class="lifestyle-toggle">
+                                <label for="life-tabaco-chk"></label>
+                            </div>
+                        </div>
+                        <div class="lifestyle-details" id="detail-tabaquismo">
+                            <textarea name="tabaquismo_details" placeholder="Especifique cantidad por día o frecuencia y desde hace cuánto..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Drogas -->
+                    <div class="lifestyle-row">
+                        <div class="lifestyle-summary">
+                            <div class="lifestyle-info">
+                                <i data-lucide="skull" class="lifestyle-icon"></i>
+                                <div>
+                                    <h3>Drogas / Otras sustancias</h3>
+                                    <p>Consumo de sustancias psicoactivas o estimulantes de uso recreativo.</p>
+                                </div>
+                            </div>
+                            <div class="switch-toggle-btn">
+                                <input type="checkbox" id="life-drogas-chk" name="drogas_toggle" class="lifestyle-toggle">
+                                <label for="life-drogas-chk"></label>
+                            </div>
+                        </div>
+                        <div class="lifestyle-details" id="detail-drogas">
+                            <textarea name="drogas_details" placeholder="Especifique el tipo de sustancia y frecuencia..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Otros -->
+                    <div class="lifestyle-row">
+                        <div class="lifestyle-summary">
+                            <div class="lifestyle-info">
+                                <i data-lucide="plus-circle" class="lifestyle-icon"></i>
+                                <div>
+                                    <h3>Otros Hábitos</h3>
+                                    <p>Automedicación, consumo excesivo de café, sedentarismo u otros hábitos relevantes.</p>
+                                </div>
+                            </div>
+                            <div class="switch-toggle-btn">
+                                <input type="checkbox" id="life-otros-chk" name="otros_toggle" class="lifestyle-toggle">
+                                <label for="life-otros-chk"></label>
+                            </div>
+                        </div>
+                        <div class="lifestyle-details" id="detail-otros">
+                            <textarea name="otros_details" placeholder="Especifique cualquier otro hábito o notas de estilo de vida..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Exploración Física -->
+            <section class="form-section" data-step="4">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="heart-pulse"></i>
+                    </div>
+                    <div>
+                        <h2>Exploración Física</h2>
+                        <p>Signos vitales básicos e Índice de Masa Corporal (IMC).</p>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-4">
+                    <div class="form-group">
+                        <label for="f-pa">Presión Arterial (PA)</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="f-pa" name="presionArterial" placeholder="120/80 mmHg">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="f-fc">Frecuencia Cardiaca (FC)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="f-fc" name="frecuenciaCardiaca" placeholder="72 lpm">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="f-fr">Frecuencia Respiratoria</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="f-fr" name="frecuenciaRespiratoria" placeholder="16 rpm">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="f-temp">Temperatura</label>
+                        <div class="input-wrapper">
+                            <input type="number" step="0.1" id="f-temp" name="temperatura" placeholder="36.5 °C">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-4 margin-top-md">
+                    <div class="form-group">
+                        <label for="f-spo2">Saturación SpO2</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="f-spo2" name="spo2" placeholder="98 %">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="f-talla">Talla — ingresar en <strong style="color:var(--color-accent-teal)">metros</strong></label>
+                        <div class="input-wrapper">
+                            <input type="number" step="0.01" min="1" max="2.5" id="f-talla" name="talla" placeholder="Ej: 1.70">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="f-peso">Peso — en <strong style="color:var(--color-accent-teal)">kg</strong></label>
+                        <div class="input-wrapper">
+                            <input type="number" step="0.1" min="1" max="500" id="f-peso" name="peso" placeholder="Ej: 70">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="f-imc">Índice de Masa Corporal (IMC)</label>
+                        <div class="input-wrapper disabled-field">
+                            <input type="number" step="0.1" id="f-imc" name="imc" placeholder="Calculado" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live IMC Display Card -->
+                <div class="imc-display-card margin-top-lg" id="imc-card">
+                    <div class="imc-visual-wrapper">
+                        <div class="imc-score-circle">
+                            <span id="imc-value-display">--</span>
+                            <span class="imc-unit">kg/m²</span>
+                        </div>
+                        <div class="imc-info-text">
+                            <h3>Estado Nutricional: <span id="imc-status-text">Sin datos</span></h3>
+                            <p id="imc-desc-text">Ingrese Peso y Talla para ver el diagnóstico corporal en tiempo real.</p>
+                        </div>
+                    </div>
+                    <div class="imc-bar-indicator">
+                        <div class="imc-bar-section range-bajo" title="Bajo Peso (< 18.5)"></div>
+                        <div class="imc-bar-section range-normal" title="Normal (18.5 - 24.9)"></div>
+                        <div class="imc-bar-section range-sobre" title="Sobrepeso (25.0 - 29.9)"></div>
+                        <div class="imc-bar-section range-obeso" title="Obesidad (≥ 30.0)"></div>
+                        <div class="imc-current-pointer" id="imc-pointer"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Medidas Antropométricas -->
+            <section class="form-section" data-step="5">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="ruler"></i>
+                    </div>
+                    <div>
+                        <h2>Medidas Antropométricas</h2>
+                        <p>Registro comparativo del antes y después del tratamiento.</p>
+                    </div>
+                </div>
+
+                <div class="anthropometric-grid">
+                    <!-- PRE TRATAMIENTO CARD -->
+                    <div class="anthro-card pre-treatment">
+                        <div class="anthro-card-header">
+                            <i data-lucide="chevron-left-circle"></i>
+                            <h3>Pre-Tratamiento (Antes)</h3>
+                        </div>
+                        <div class="anthro-inputs">
+                            <div class="form-group">
+                                <label for="a-pre-abd-alto">Abdomen Alto (cm)</label>
+                                <input type="number" step="0.1" id="a-pre-abd-alto" name="pre_abdomen_alto" placeholder="Medida">
+                            </div>
+                            <div class="form-group">
+                                <label for="a-pre-abd-medio">Abdomen Medio (cm)</label>
+                                <input type="number" step="0.1" id="a-pre-abd-medio" name="pre_abdomen_medio" placeholder="Medida">
+                            </div>
+                            <div class="form-group">
+                                <label for="a-pre-abd-bajo">Abdomen Bajo (cm)</label>
+                                <input type="number" step="0.1" id="a-pre-abd-bajo" name="pre_abdomen_bajo" placeholder="Medida">
+                            </div>
+                            <div class="form-group">
+                                <label for="a-pre-brazo-der">Brazo Derecho (cm)</label>
+                                <input type="number" step="0.1" id="a-pre-brazo-der" name="pre_brazo_der" placeholder="Medida">
+                            </div>
+                            <div class="form-group">
+                                <label for="a-pre-brazo-izq">Brazo Izquierdo (cm)</label>
+                                <input type="number" step="0.1" id="a-pre-brazo-izq" name="pre_brazo_izq" placeholder="Medida">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POST TRATAMIENTO CARD -->
+                    <div class="anthro-card post-treatment">
+                        <div class="anthro-card-header">
+                            <i data-lucide="chevron-right-circle"></i>
+                            <h3>Pos-Tratamiento (Después)</h3>
+                        </div>
+                        <div class="anthro-inputs">
+                            <div class="form-group">
+                                <label for="a-pos-abd-alto">Abdomen Alto (cm)</label>
+                                <input type="number" step="0.1" id="a-pos-abd-alto" name="pos_abdomen_alto" placeholder="Medida">
+                            </div>
+                            <div class="form-group">
+                                <label for="a-pos-abd-medio">Abdomen Medio (cm)</label>
+                                <input type="number" step="0.1" id="a-pos-abd-medio" name="pos_abdomen_medio" placeholder="Medida">
+                            </div>
+                            <div class="form-group">
+                                <label for="a-pos-abd-bajo">Abdomen Bajo (cm)</label>
+                                <input type="number" step="0.1" id="a-pos-abd-bajo" name="pos_abdomen_bajo" placeholder="Medida">
+                            </div>
+                            <div class="form-group">
+                                <label for="a-pos-brazo-der">Brazo Derecho (cm)</label>
+                                <input type="number" step="0.1" id="a-pos-brazo-der" name="pos_brazo_der" placeholder="Medida">
+                            </div>
+                            <div class="form-group">
+                                <label for="a-pos-brazo-izq">Brazo Izquierdo (cm)</label>
+                                <input type="number" step="0.1" id="a-pos-brazo-izq" name="pos_brazo_izq" placeholder="Medida">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-results-bar margin-top-md" id="anthro-compare-box">
+                    <p class="comparison-title"><i data-lucide="git-compare"></i> Comparativa de Reducción Total:</p>
+                    <div class="compare-pills-row">
+                        <span class="compare-pill" id="diff-abd-alto">Abdomen Alto: --</span>
+                        <span class="compare-pill" id="diff-abd-medio">Abdomen Medio: --</span>
+                        <span class="compare-pill" id="diff-abd-bajo">Abdomen Bajo: --</span>
+                        <span class="compare-pill" id="diff-brazos">Brazos: D: -- | I: --</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: Antecedentes Por Sistema -->
+            <section class="form-section" data-step="6">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="network"></i>
+                    </div>
+                    <div>
+                        <h2>Antecedentes por Sistema</h2>
+                        <p>Registre detalles clínicos para cada uno de los sistemas corporales del paciente.</p>
+                    </div>
+                </div>
+
+                <div class="systems-grid">
+                    <div class="system-field-card">
+                        <div class="system-label">
+                            <i data-lucide="activity"></i>
+                            <span>Sistema Circulatorio</span>
+                        </div>
+                        <textarea name="sistema_circulatorio" placeholder="Registrar detalles del sistema circulatorio (Ej. arritmias, várices, mala circulación)..."></textarea>
+                    </div>
+
+                    <div class="system-field-card">
+                        <div class="system-label">
+                            <i data-lucide="brain"></i>
+                            <span>Sistema Nervioso</span>
+                        </div>
+                        <textarea name="sistema_nervioso" placeholder="Registrar detalles del sistema nervioso (Ej. migrañas, estrés crónico, hormigueo)..."></textarea>
+                    </div>
+
+                    <div class="system-field-card">
+                        <div class="system-label">
+                            <i data-lucide="wind"></i>
+                            <span>Sistema Respiratorio</span>
+                        </div>
+                        <textarea name="sistema_respiratorio" placeholder="Registrar detalles del sistema respiratorio (Ej. disnea, alergias estacionales, EPOC)..."></textarea>
+                    </div>
+
+                    <div class="system-field-card">
+                        <div class="system-label">
+                            <i data-lucide="flame"></i>
+                            <span>Sistema Digestivo</span>
+                        </div>
+                        <textarea name="sistema_digestivo" placeholder="Registrar detalles del sistema digestivo (Ej. reflujo, colon irritable, flatulencias)..."></textarea>
+                    </div>
+
+                    <div class="system-field-card wide">
+                        <div class="system-label">
+                            <i data-lucide="dumbbell"></i>
+                            <span>Sistema Óseo-Muscular</span>
+                        </div>
+                        <textarea name="sistema_oseo_muscular" placeholder="Registrar detalles del sistema óseo-muscular (Ej. dolor articular, lumbalgia, escoliosis)..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7: Salud Femenina (DYNAMIC) -->
+            <section class="form-section" data-step="7" id="section-salud-femenina">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <div>
+                        <h2>Salud Femenina</h2>
+                        <p>Complete los datos de control gineco-obstétrico y salud reproductiva.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-2">
+                    <div class="form-group">
+                        <label>¿Paciente en estado de embarazo?</label>
+                        <div class="gender-radio-group">
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_embarazo" value="Si">
+                                <span class="radio-label">Sí</span>
+                            </label>
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_embarazo" value="No" checked>
+                                <span class="radio-label">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Paciente en periodo de lactancia?</label>
+                        <div class="gender-radio-group">
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_lactancia" value="Si">
+                                <span class="radio-label">Sí</span>
+                            </label>
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_lactancia" value="No" checked>
+                                <span class="radio-label">No</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-2 margin-top-md">
+                    <div class="form-group">
+                        <label>¿Tiene DIU (Dispositivo Intrauterino)?</label>
+                        <div class="gender-radio-group">
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_diu" value="Si">
+                                <span class="radio-label">Sí</span>
+                            </label>
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_diu" value="No" checked>
+                                <span class="radio-label">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Toma Anticonceptivos orales?</label>
+                        <div class="gender-radio-group">
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_anticonceptivos" value="Si">
+                                <span class="radio-label">Sí</span>
+                            </label>
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_anticonceptivos" value="No" checked>
+                                <span class="radio-label">No</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-3 margin-top-md">
+                    <div class="form-group">
+                        <label>¿Climaterio / Menopausia?</label>
+                        <div class="gender-radio-group">
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_climaterio" value="Si">
+                                <span class="radio-label">Sí</span>
+                            </label>
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_climaterio" value="No" checked>
+                                <span class="radio-label">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Terapia de Reemplazo Hormonal?</label>
+                        <div class="gender-radio-group">
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_reemplazo" value="Si">
+                                <span class="radio-label">Sí</span>
+                            </label>
+                            <label class="gender-radio">
+                                <input type="radio" name="sf_reemplazo" value="No" checked>
+                                <span class="radio-label">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sf-fupm">Fecha de Último Período Menstrual</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="calendar" class="input-icon"></i>
+                            <input type="date" id="sf-fupm" name="sf_fecha_menstrual">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8: Cuestionario de Detox -->
+            <section class="form-section" data-step="8">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <div>
+                        <h2>Cuestionario de Detox</h2>
+                        <p>Valore la frecuencia e intensidad de cada síntoma: <strong>0 (Nunca)</strong> al <strong>4 (Frecuente e Intenso)</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="detox-tabs">
+                    <button type="button" class="detox-tab-btn active" data-detox-cat="emociones">Emociones</button>
+                    <button type="button" class="detox-tab-btn" data-detox-cat="piel">Piel</button>
+                    <button type="button" class="detox-tab-btn" data-detox-cat="ong">Oído/Nariz/Garganta</button>
+                    <button type="button" class="detox-tab-btn" data-detox-cat="mente">Mente/Cerebro</button>
+                    <button type="button" class="detox-tab-btn" data-detox-cat="digestivo">Aparato Digestivo</button>
+                    <button type="button" class="detox-tab-btn" data-detox-cat="rinon">Riñón</button>
+                </div>
+
+                <div class="detox-questions-container">
+                    <!-- EMOCIONES QUESTIONS -->
+                    <div class="detox-category-panel active" id="cat-emociones">
+                        <div class="detox-panel-header">
+                            <h3>Categoría: Emociones</h3>
+                            <span class="cat-score-badge" id="badge-score-emociones">0 pts</span>
+                        </div>
+                        <div class="questions-list">
+                            <!-- JS will inject these or we can layout structure for fast static binding -->
+                        </div>
+                    </div>
+
+                    <!-- PIEL QUESTIONS -->
+                    <div class="detox-category-panel" id="cat-piel">
+                        <div class="detox-panel-header">
+                            <h3>Categoría: Piel</h3>
+                            <span class="cat-score-badge" id="badge-score-piel">0 pts</span>
+                        </div>
+                        <div class="questions-list"></div>
+                    </div>
+
+                    <!-- OIDO NARIZ GARGANTA QUESTIONS -->
+                    <div class="detox-category-panel" id="cat-ong">
+                        <div class="detox-panel-header">
+                            <h3>Categoría: Oído, Nariz y Garganta</h3>
+                            <span class="cat-score-badge" id="badge-score-ong">0 pts</span>
+                        </div>
+                        <div class="questions-list"></div>
+                    </div>
+
+                    <!-- MENTE Y CEREBRO QUESTIONS -->
+                    <div class="detox-category-panel" id="cat-mente">
+                        <div class="detox-panel-header">
+                            <h3>Categoría: Mente y Cerebro</h3>
+                            <span class="cat-score-badge" id="badge-score-mente">0 pts</span>
+                        </div>
+                        <div class="questions-list"></div>
+                    </div>
+
+                    <!-- DIGESTIVO QUESTIONS -->
+                    <div class="detox-category-panel" id="cat-digestivo">
+                        <div class="detox-panel-header">
+                            <h3>Categoría: Aparato Digestivo</h3>
+                            <span class="cat-score-badge" id="badge-score-digestivo">0 pts</span>
+                        </div>
+                        <div class="questions-list"></div>
+                    </div>
+
+                    <!-- RIÑON QUESTIONS -->
+                    <div class="detox-category-panel" id="cat-rinon">
+                        <div class="detox-panel-header">
+                            <h3>Categoría: Riñón</h3>
+                            <span class="cat-score-badge" id="badge-score-rinon">0 pts</span>
+                        </div>
+                        <div class="questions-list"></div>
+                    </div>
+                </div>
+
+                <div class="detox-live-bar margin-top-md">
+                    <span class="total-detox-lbl">Puntaje Detox Acumulado:</span>
+                    <span class="total-detox-num" id="detox-total-val">0</span>
+                    <span class="toxicity-level-indicator" id="detox-status-indicator">Bajo</span>
+                </div>
+
+                <!-- Toxicity Visual Scale Bar -->
+                <div class="toxicity-scale-card margin-top-md" id="toxicity-scale-section8">
+                    <div class="toxicity-scale-header">
+                        <span class="toxicity-scale-title">📊 Escala de Niveles de Toxicidad</span>
+                        <span class="toxicity-ampolla-rec" id="scale8-ampolla-rec">💉 Recomendado: <strong>2 Ampollas</strong></span>
+                    </div>
+                    <div class="toxicity-scale-bar-wrapper">
+                        <div class="toxicity-scale-zones">
+                            <div class="tox-zone tox-zone-low">
+                                <span class="tox-zone-emoji">😊</span>
+                                <span class="tox-zone-label">0–50 pts</span>
+                                <span class="tox-zone-dose">2 Ampollas</span>
+                            </div>
+                            <div class="tox-zone tox-zone-med">
+                                <span class="tox-zone-emoji">💧</span>
+                                <span class="tox-zone-label">50–100 pts</span>
+                                <span class="tox-zone-dose">3 Ampollas</span>
+                            </div>
+                            <div class="tox-zone tox-zone-high">
+                                <span class="tox-zone-emoji">🩸</span>
+                                <span class="tox-zone-label">100+ pts</span>
+                                <span class="tox-zone-dose">4 Ampollas</span>
+                            </div>
+                        </div>
+                        <div class="toxicity-needle-bar">
+                            <div class="tox-bar-fill tox-fill-low"></div>
+                            <div class="tox-bar-fill tox-fill-med"></div>
+                            <div class="tox-bar-fill tox-fill-high"></div>
+                            <div class="tox-needle" id="tox-needle-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 9: Consentimientos y Firmas Legales -->
+            <section class="form-section" data-step="9">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="file-signature"></i>
+                    </div>
+                    <div>
+                        <h2>Documentos Legales y Firmas</h2>
+                        <p>Revise detenidamente los documentos de consentimiento y registre las firmas digitales correspondientes.</p>
+                    </div>
+                </div>
+
+                <div class="legal-documents-grid">
+                    <!-- DOCUMENT 1: CONSENTIMIENTO INFORMADO -->
+                    <div class="legal-doc-card">
+                        <div class="doc-badge">Documento 1</div>
+                        <h3>Consentimiento Informado de Sueroterapia</h3>
+                        <div class="doc-text-container" id="doc-consentimiento-text">
+                            <!-- Dynamically updated by JS to replace variables -->
+                        </div>
+                        <div class="signature-section-wrapper">
+                            <div class="signature-block">
+                                <div class="signature-box" id="sign-box-paciente-consentimiento">
+                                    <span class="sign-placeholder">Firma del Paciente</span>
+                                    <img id="img-sign-paciente-consentimiento" class="saved-signature-img hidden" alt="Firma Paciente">
+                                </div>
+                                <button type="button" class="btn-sign-launch" onclick="openSignatureModal('paciente-consentimiento')">
+                                    <i data-lucide="edit-3"></i> Firmar como Paciente
+                                </button>
+                                <span class="sign-meta-text" id="meta-paciente-consentimiento">Sin firmar</span>
+                            </div>
+                            <div class="signature-block">
+                                <div class="signature-box pre-filled-sig">
+                                    <div class="signature-text-draw">Paola Rodriguez C.</div>
+                                    <span class="verified-stamp"><i data-lucide="check-circle-2"></i> FIRMA DIGITAL</span>
+                                </div>
+                                <div class="btn-sign-launch disabled">
+                                    <i data-lucide="user-check"></i> Paola Andrea R. C.
+                                </div>
+                                <span class="sign-meta-text font-italic">Jefe en Enfermería</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DOCUMENT 2: RESGUARDO DE DATOS PERSONALES -->
+                    <div class="legal-doc-card">
+                        <div class="doc-badge">Documento 2</div>
+                        <h3>Resguardo y Tratamiento de Datos Personales</h3>
+                        <div class="doc-text-container" id="doc-resguardo-text">
+                            <!-- Dynamically updated by JS to replace variables -->
+                        </div>
+                        <div class="signature-section-wrapper justify-center">
+                            <div class="signature-block">
+                                <div class="signature-box" id="sign-box-paciente-resguardo">
+                                    <span class="sign-placeholder">Firma del Paciente</span>
+                                    <img id="img-sign-paciente-resguardo" class="saved-signature-img hidden" alt="Firma Paciente">
+                                </div>
+                                <button type="button" class="btn-sign-launch" onclick="openSignatureModal('paciente-resguardo')">
+                                    <i data-lucide="edit-3"></i> Firmar como Paciente
+                                </button>
+                                <span class="sign-meta-text" id="meta-paciente-resguardo">Sin firmar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 10: Resumen & Timeline Scheduler -->
+            <section class="form-section" data-step="10" id="section-resumen-reporte">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <i data-lucide="award"></i>
+                    </div>
+                    <div>
+                        <h2>Resumen y Plan de Tratamiento</h2>
+                        <p>Resultado del análisis clínico de toxicología y cronograma de sesiones de sueroterapia.</p>
+                    </div>
+                </div>
+
+                <div class="summary-dashboard">
+                    <!-- DETOX DIAGNOSTIC BOX -->
+                    <div class="dashboard-card main-diagnostic">
+                        <h3><i data-lucide="shield-check"></i> Diagnóstico de Toxicidad</h3>
+                        <div class="diagnostic-result-wrapper">
+                            <div class="toxicity-badge-glow" id="tox-badge-final">
+                                <i data-lucide="shield-alert" id="tox-icon-final"></i>
+                                <span id="tox-text-final">Moderado</span>
+                            </div>
+                            <div class="doses-recommended">
+                                <span class="dose-count" id="recommended-doses-val">3 Ampollas</span>
+                                <span class="dose-label">Dosis sugerida en suero</span>
+                            </div>
+                        </div>
+                        <div class="detox-scores-summary">
+                            <div class="score-row-detail">
+                                <span>Puntos Totales:</span>
+                                <strong id="summary-detox-score">0 / 236</strong>
+                            </div>
+                            <div class="score-row-detail">
+                                <span>Rango:</span>
+                                <span id="summary-detox-range">50 - 100 Puntos (3 Ampollas)</span>
+                            </div>
+                        </div>
+                        <!-- Toxicity Scale Bar in Summary -->
+                        <div class="toxicity-scale-card summary-scale margin-top-md">
+                            <div class="toxicity-scale-bar-wrapper">
+                                <div class="toxicity-scale-zones">
+                                    <div class="tox-zone tox-zone-low">
+                                        <span class="tox-zone-emoji">😊</span>
+                                        <span class="tox-zone-label">0–50</span>
+                                        <span class="tox-zone-dose">2 Amp.</span>
+                                    </div>
+                                    <div class="tox-zone tox-zone-med">
+                                        <span class="tox-zone-emoji">💧</span>
+                                        <span class="tox-zone-label">50–100</span>
+                                        <span class="tox-zone-dose">3 Amp.</span>
+                                    </div>
+                                    <div class="tox-zone tox-zone-high">
+                                        <span class="tox-zone-emoji">🩸</span>
+                                        <span class="tox-zone-label">100+</span>
+                                        <span class="tox-zone-dose">4 Amp.</span>
+                                    </div>
+                                </div>
+                                <div class="toxicity-needle-bar">
+                                    <div class="tox-bar-fill tox-fill-low"></div>
+                                    <div class="tox-bar-fill tox-fill-med"></div>
+                                    <div class="tox-bar-fill tox-fill-high"></div>
+                                    <div class="tox-needle" id="tox-needle-10"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PACIENT SUMMARY CARD -->
+                    <div class="dashboard-card patient-stats-summary">
+                        <h3><i data-lucide="user"></i> Resumen de Ficha Clínica</h3>
+                        <ul class="summary-list">
+                            <li><span>Nombre:</span> <strong id="sum-name">--</strong></li>
+                            <li><span>Identificación:</span> <strong id="sum-cedula">--</strong></li>
+                            <li><span>IMC:</span> <strong id="sum-imc">--</strong></li>
+                            <li><span>Presión Arterial:</span> <strong id="sum-pa">--</strong></li>
+                            <li><span>Alergias:</span> <strong id="sum-alergias">Ninguna</strong></li>
+                            <li><span>Patológicos:</span> <strong id="sum-patologicos">Ninguno</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SCHEDULER TIMELINE -->
+                <div class="scheduler-container margin-top-lg">
+                    <div class="scheduler-header">
+                        <h3><i data-lucide="calendar-days"></i> Cronograma de Sesiones de Sueroterapia (1 por semana)</h3>
+                        <button type="button" class="btn-secondary btn-small" id="btn-recalculate-schedule">
+                            <i data-lucide="refresh-cw"></i> Reiniciar Fechas
+                        </button>
+                    </div>
+                    
+                    <div class="timeline-wrapper" id="timeline-sessions-container">
+                        <!-- 4 to 6 sessions are dynamically built here -->
+                    </div>
+
+                    <!-- General Nursing Notes -->
+                    <div class="form-group margin-top-lg">
+                        <label for="nurse-general-notes">Notas Generales de Enfermería / Indicaciones Adicionales</label>
+                        <div class="input-wrapper">
+                            <textarea id="nurse-general-notes" name="nurse_general_notes" rows="3" placeholder="Registre indicaciones adicionales, precauciones o reacciones observadas..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+
+            </section>
+
+            <!-- Navigation Bar -->
+            <footer class="form-navigation">
+                <button type="button" class="btn-nav" id="btn-prev" disabled>
+                    <i data-lucide="chevron-left"></i> Anterior
+                </button>
+                
+                <div class="navigation-indicators" id="nav-dots">
+                    <!-- Dots will be rendered dynamically by JS -->
+                </div>
+
+                <button type="button" class="btn-nav btn-primary" id="btn-next">
+                    Siguiente <i data-lucide="chevron-right"></i>
+                </button>
+            </footer>
+        </form>
+    </main>
+
+    <!-- SIGNATURE MODAL -->
+    <div class="modal-overlay" id="sig-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i data-lucide="edit-3"></i> Firma Digital Paciente</h3>
+                <button type="button" class="btn-close-modal" onclick="closeSignatureModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-instruction">Dibuje su firma en el panel usando su mouse, lápiz óptico o dedo (en pantallas táctiles).</p>
+                <div class="canvas-container">
+                    <canvas id="signature-canvas"></canvas>
+                </div>
+                <div class="canvas-actions">
+                    <button type="button" class="btn-secondary" id="btn-clear-canvas">
+                        <i data-lucide="trash-2"></i> Limpiar
+                    </button>
+                    <button type="button" class="btn-primary" id="btn-save-canvas">
+                        <i data-lucide="check"></i> Guardar Firma
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Toast Notification -->
+    <div class="toast-notification" id="toast">
+        <i data-lucide="info" id="toast-icon"></i>
+        <span id="toast-msg">Mensaje de prueba</span>
+    </div>
+
+
+
+    <script src="index.js"></script>
+</body>
+</html>
